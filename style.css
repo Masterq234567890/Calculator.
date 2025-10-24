@@ -1,0 +1,61 @@
+/* Global */
+body{background:#fff;margin:0;font-family:Arial,Helvetica,sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* FUTURISTIC HERO BACKGROUND (under logo) */
+.hero{
+  position:fixed; inset:0 0 auto 0; height:180px; pointer-events:none; z-index:0;
+}
+.hero-grid{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(600px 160px at 60% -40%, rgba(0,198,255,.18), rgba(0,198,255,0) 60%),
+    radial-gradient(600px 160px at 20% -60%, rgba(255,0,204,.16), rgba(255,0,204,0) 60%),
+    linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
+  mask-image: linear-gradient(#000, transparent);
+}
+.hero-gradient{
+  position:absolute; inset:-40px -20vw -50% -20vw; height:280px;
+  background: conic-gradient(from 210deg at 70% -20%, #00e5ff, #7b61ff, #ff4ecd, #ffc857, #00e5ff);
+  filter: blur(48px);
+  opacity:.55;
+  animation: sweep 14s linear infinite;
+}
+@keyframes sweep{0%{transform:translateX(-10%)}50%{transform:translateX(10%)}100%{transform:translateX(-10%)}}
+
+/* Logo */
+.logo-container{width:100vw;display:flex;justify-content:flex-end;align-items:flex-start;padding:12px 24px 0 0;box-sizing:border-box;position:relative;z-index:2}
+.logo-glow{width:54px;height:54px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 16px 3px #1de9ff,0 0 8px 2px #00bfff, 0 0 22px #7b61ff inset;object-fit:cover;background:#fff}
+
+/* Start screen */
+.main-menu{width:100vw;margin-top:12vh;display:flex;justify-content:center;align-items:center;position:relative;z-index:1}
+.menu-btn{width:240px;font-size:26px;padding:22px 0;border-radius:30px;letter-spacing:1px}
+
+/* Calculator layout */
+.center-container{width:100vw;margin-top:2vh;display:flex;justify-content:center;align-items:center;min-height:86vh;position:relative;z-index:1}
+.calculator-container{background:#fff;border-radius:22px;box-shadow:0 5px 36px #ccc,0 2px 6px #e0e0e0;width:340px;padding:26px 14px 18px;display:flex;flex-direction:column;align-items:center}
+#display{width:94%;height:54px;padding:10px;font-size:26px;background:#ededed;color:#222;border:1.5px solid #c9c9cb;margin-bottom:6px;border-radius:12px;text-align:right;outline:none}
+
+/* Live preview */
+.preview{width:94%; min-height:20px; text-align:right; color:#6b6b6b; font-size:18px; margin-bottom:10px}
+
+/* Buttons grid */
+.calc-btns{display:grid;grid-template-columns:repeat(4,54px);gap:13px}
+.glow-btn{font-size:21px;font-weight:600;color:#fff;border:none;border-radius:12px;padding:14px 0;background:linear-gradient(120deg,#38e4ae,#2098ff,#ff61c2,#ffc645);background-size:360% 360%;box-shadow:0 0 6px #15d9ee,0 0 8px #ffbe76 inset;animation:btnGlow 4s linear infinite;transition:transform .12s,background .3s}
+.glow-btn:active{transform:scale(.96)}
+@keyframes btnGlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.equals{grid-column:span 1;background:linear-gradient(95deg,#38ffbf,#2abfff);color:#222;font-weight:700;box-shadow:0 0 12px #75fff0,0 0 8px #edf1f5 inset;animation:btnGlow 3s ease-in-out infinite}
+.clear-btn{background:linear-gradient(95deg,#e74c3c,#fa8231);color:#fff}
+
+/* Footer */
+footer{width:100vw;text-align:center;padding:12px 0 10px;color:#222;font-weight:bold;font-size:18px;letter-spacing:1px;position:fixed;left:0;bottom:0;background:#fff;box-shadow:0 -2px 12px #ececec;z-index:1}
+
+/* Responsive */
+@media(max-width:550px){
+  .calculator-container{width:98vw;padding:10px 2vw 6px}
+  #display{width:97%;font-size:21px}
+  .preview{width:97%}
+  .calc-btns{grid-template-columns:repeat(4,22vw)}
+  .menu-btn{width:92vw;font-size:24px}
+  .hero{height:160px}
+}
+@media(max-width:350px){.logo-glow{width:34px;height:34px}}
