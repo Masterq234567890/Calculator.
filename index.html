@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Futuristic Top Background -->
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-gradient"></div>
+  </div>
+
+  <!-- Top-right Logo -->
+  <div class="logo-container">
+    <img src="logo.png" alt="Logo" class="logo-glow">
+  </div>
+
+  <!-- Start Screen -->
+  <div class="main-menu" id="mainMenu">
+    <button class="glow-btn menu-btn" onclick="openCalculator()">Simple Calculator</button>
+  </div>
+
+  <!-- Calculator Screen -->
+  <div class="center-container" id="calculatorSection" style="display:none;">
+    <div class="calculator-container">
+      <input type="text" id="display" disabled />
+      <div id="preview" class="preview"></div>
+      <div class="calc-btns">
+        <button onclick="clearDisplay()" class="glow-btn clear-btn">C</button>
+        <button onclick="backspace()" class="glow-btn">X</button>
+        <button onclick="addOperator('/')" class="glow-btn">/</button>
+        <button onclick="addOperator('X')" class="glow-btn">X</button>
+
+        <button onclick="addNumber('7')" class="glow-btn">7</button>
+        <button onclick="addNumber('8')" class="glow-btn">8</button>
+        <button onclick="addNumber('9')" class="glow-btn">9</button>
+        <button onclick="addOperator('-')" class="glow-btn">-</button>
+
+        <button onclick="addNumber('4')" class="glow-btn">4</button>
+        <button onclick="addNumber('5')" class="glow-btn">5</button>
+        <button onclick="addNumber('6')" class="glow-btn">6</button>
+        <button onclick="addOperator('+')" class="glow-btn">+</button>
+
+        <button onclick="addNumber('1')" class="glow-btn">1</button>
+        <button onclick="addNumber('2')" class="glow-btn">2</button>
+        <button onclick="addNumber('3')" class="glow-btn">3</button>
+        <button onclick="calculate()" class="glow-btn equals">=</button>
+
+        <button onclick="addNumber('0')" class="glow-btn">0</button>
+        <button onclick="addDot()" class="glow-btn">.</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Created By Mr Master</footer>
+  <script src="script.js"></script>
+</body>
+</html>
